@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Omega Leisure Travel Portal</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+    <!-- Preload critical assets -->
+    <link rel="preload" href="styles.css" as="style" />
+    <link rel="preload" href="components.js" as="script" />
+    <link rel="stylesheet" href="styles.css" />
+
+    <style>
+      /* Container limits visible portion */
+      .iframe-container {
+        position: relative;
+        width: 100%;
+        height: 650px; /* visible height on page */
+        overflow: hidden;
+        background: #fff;
+      }
+
+      /* Shift iframe up and make it taller than container */
+      .iframe-container iframe {
+        position: absolute;
+        top: -130px; /* move up to hide iframe's own header */
+        left: 0;
+        width: 100%;
+        border: none;
+      }
+
+      /* Mask the iframe's internal footer visually */
+      .iframe-mask-bottom {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 150px; /* increase this to hide iframe footer */
+        background: #fff;
+        z-index: 2;
+      }
+    </style>
+    <script src="analytics.js"></script>
+  </head>
+
+  <body>
+    <div id="header" role="banner"></div>
+
+    <main>
+      <div class="iframe-container">
+        <iframe
+          src="https://www.omegatravel.com/forms/contact.asp"
+          title="Contact Form"
+        ></iframe>
+        <div class="iframe-mask-bottom"></div>
+      </div>
+    </main>
+
+    <div id="footer" role="contentinfo"></div>
+
+    <script style="position: relative" src="components.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Omega Leisure Travel Portal</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+    <!-- Preload critical assets -->
+    <link rel="preload" href="../styles.css" as="style" />
+    <link rel="preload" href="../components.js" as="script" />
+    <link rel="stylesheet" href="../styles.css" />
+
+    <style>
+    
+      #header {
+        z-index: 1000;
+      }
+
+      iframe {
+        flex: 1;
+        width: 100%;
+        border: none;
+        margin-top: -180px;
+      }
+
+      #footer {
+        z-index: 1000;
+        position: relative;
+      }
+
+      .error {
+        color: red;
+        text-align: center;
+        padding: 20px;
+        font-weight: bold;
+      }
+
+      noscript p {
+        padding: 20px;
+        text-align: center;
+        background: #fff3cd;
+        color: #856404;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="header" role="banner"></div>
+
+    <iframe id="myframe"></iframe>
+    <div id="error" class="error" style="display: none"></div>
+
+    <div id="footer" role="contentinfo"></div>
+
+    <script src="../components.js" defer></script>
+
+    <noscript>
+      <p>
+        JavaScript is required for the best experience. Please enable it in your
+        browser.
+      </p>
+    </noscript>
+
+    <script>
+      // ---- Destinations Configuration ----
+      const destinations = {
+        africa:
+          "https://www.peacecorpstravel.com/tour-destinations/africa-safari-tours",
+        asia: "https://www.peacecorpstravel.com/tour-destinations/asia-tours",
+        europe:
+          "https://www.peacecorpstravel.com/tour-destinations/europe-tours",
+        "australia&newzeland":
+          "https://www.peacecorpstravel.com/tour-destinations/australia-and-new-zealand-vacations",
+        usa: "https://www.peacecorpstravel.com/tour-destinations/united-states-vacations",
+        "south&center-america":
+          "https://www.peacecorpstravel.com/tour-destinations/south-america-tours",
+        "all-destinations":
+          "https://www.peacecorpstravel.com/tour-destinations",
+        canada:
+          "https://www.peacecorpstravel.com/tour-destinations/canada-vacations",
+        "middle-east":
+          "https://www.peacecorpstravel.com/tour-destinations/middle-east-tours",
+      };
+
+      // ---- Load iframe based on hash ----
+      function loadIframe() {
+        const region = location.hash.slice(1).toLowerCase();
+        const iframe = document.getElementById("myframe");
+        const error = document.getElementById("error");
+
+        if (region && destinations[region]) {
+          iframe.style.display = "block";
+          iframe.src = destinations[region];
+          error.style.display = "none";
+        } else {
+          iframe.style.display = "none";
+          error.style.display = "block";
+          error.textContent = region
+            ? `❌ No tour found for "${region}".`
+            : "⚠️ Please add #region to the URL. Example: iframe-loader.html#africa";
+        }
+      }
+
+      window.addEventListener("hashchange", loadIframe);
+      window.addEventListener("load", loadIframe);
+    </script>
+  </body>
+</html>

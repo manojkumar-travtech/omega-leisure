@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Omega Leisure Travel Portal - Search Hotels</title>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1"
+    />
+    <link rel="icon" href="Airsearchimages/favicon.png" type="image/x-icon" />
+    <link
+      href="https://s3.us-east-2.amazonaws.com/travcoding.sdk/widget.css"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+    <link rel="stylesheet" href="styles.css" />
+
+    <style>
+      body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        margin: 0;
+        font-family: Arial, sans-serif;
+      }
+
+      /* Background section with posh hotel swimming pool image */
+      .flexslider-container {
+        background-image: url("https://cdn.pixabay.com/photo/2016/11/29/04/15/beach-1867431_1280.jpg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        position: relative;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Dark overlay for contrast */
+      .flexslider-container::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+      }
+
+      /* Widget container */
+      .search-tabs {
+        position: relative;
+        z-index: 2;
+        color: white;
+        text-align: center;
+      }
+
+      /* Footer sticks to bottom */
+      #footer {
+        margin-top: auto;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="header" role="banner"></div>
+
+    <section class="flexslider-container" id="flexslider-container-3">
+      <div class="search-tabs" id="search-tabs-3">
+        <div class="container" style="padding-left: 90px; padding-right: 90px">
+          <div
+            id="hotel-search"
+            data-client="omegaleisure"
+            data-agency-number="69"
+          ></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="footer" role="contentinfo"></div>
+
+    <script src="http://ttcm.s3.amazonaws.com/js/jquery-3.3.1.min.js"></script>
+    <script src="js/jquery.flexslider.js"></script>
+    <script src="js/custom-flex.js"></script>
+    <script src="https://s3.us-east-2.amazonaws.com/travcoding.sdk/widget.min.js"></script>
+    <script src="components.js"></script>
+  </body>
+</html>

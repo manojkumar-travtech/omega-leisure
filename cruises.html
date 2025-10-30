@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Omega Leisure Travel Portal</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+      <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  
+  <!-- Preload critical assets -->
+  <link rel="preload" href="styles.css" as="style">
+  <link rel="preload" href="components.js" as="script">
+  
+  <link rel="stylesheet" href="styles.css">
+    <style>
+      iframe {
+        width: 100%;
+        border: none;
+        flex: 1;
+      }
+    </style>
+    <script src="analytics.js"></script>
+
+  </head>
+
+  <body>
+    <div id="header" role="banner"></div>
+
+    <iframe
+      id="iframe"
+      src="https://css.cruisebase.com/pricedrop/?skin=vxWocVvCizRIAzBKPvbtpg"
+      title="Cruise Results"
+    ></iframe>
+
+    <div id="footer" role="contentinfo"></div>
+
+    <script src="components.js"></script>
+  </body>
+</html>
